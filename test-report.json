@@ -4,37 +4,37 @@
   "rendered": [
     {
       "genre": "Intimate piano",
-      "peak": 0.4777,
+      "peak": 0.553,
       "rms": 0.128
     },
     {
       "genre": "Modern classical",
-      "peak": 0.4282,
+      "peak": 0.4291,
       "rms": 0.128
     },
     {
       "genre": "Ambient cinematic",
-      "peak": 0.397,
+      "peak": 0.3986,
       "rms": 0.128
     },
     {
       "genre": "Hopeful cinematic",
-      "peak": 0.4339,
+      "peak": 0.4284,
       "rms": 0.128
     },
     {
       "genre": "Minimalist",
-      "peak": 0.4799,
+      "peak": 0.4923,
       "rms": 0.128
     },
     {
       "genre": "Acoustic folk",
-      "peak": 0.5292,
+      "peak": 0.5225,
       "rms": 0.128
     },
     {
       "genre": "Indie instrumental",
-      "peak": 0.4912,
+      "peak": 0.5039,
       "rms": 0.128
     },
     {
@@ -44,22 +44,22 @@
     },
     {
       "genre": "Warm jazz",
-      "peak": 0.5097,
+      "peak": 0.5008,
       "rms": 0.128
     },
     {
       "genre": "Bossa nova",
-      "peak": 0.5044,
+      "peak": 0.5114,
       "rms": 0.128
     },
     {
       "genre": "Neo-soul",
-      "peak": 0.5029,
+      "peak": 0.4977,
       "rms": 0.128
     },
     {
       "genre": "Lo-fi",
-      "peak": 0.4764,
+      "peak": 0.525,
       "rms": 0.128
     },
     {
@@ -74,22 +74,22 @@
     },
     {
       "genre": "Ambient electronic",
-      "peak": 0.4064,
+      "peak": 0.3804,
       "rms": 0.128
     },
     {
       "genre": "Uplifting corporate",
-      "peak": 0.5357,
+      "peak": 0.5222,
       "rms": 0.128
     },
     {
       "genre": "Funk groove",
-      "peak": 0.4522,
+      "peak": 0.4451,
       "rms": 0.128
     },
     {
       "genre": "Documentary tension",
-      "peak": 0.3741,
+      "peak": 0.3714,
       "rms": 0.128
     }
   ],
