@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "archives": {
     "notes": 1234,
     "inharmonic": 548,
@@ -34,50 +34,114 @@
       ]
     ]
   },
-  "symbolic": {
-    "genres": 18,
-    "passed": 18,
-    "unique": 18,
-    "exactSelectedSeedReproduction": 18,
-    "doubleCoverage": 1,
-    "musicianshipRange": [
-      44,
-      65
-    ],
-    "seconds": 6,
-    "scope": "scheduled notes, symbolic only"
-  },
-  "audio": [
-    {
-      "genre": "Intimate piano",
-      "frames": 264600,
-      "peak": 0.8912509083747864,
-      "rms": 0.10631008802297044,
-      "fingerprint": "5275d36704dcf937"
-    },
-    {
-      "genre": "Ambient cinematic",
-      "frames": 264600,
-      "peak": 0.8843206763267517,
-      "rms": 0.18284865330505368,
-      "fingerprint": "e71695dd0b0f1841"
-    },
-    {
-      "genre": "Warm jazz",
-      "frames": 264600,
-      "peak": 0.8892826437950134,
-      "rms": 0.1587271208258809,
-      "fingerprint": "7ff84d11d950a979"
-    }
-  ],
   "sampleRate": 44100,
   "sourceWaveforms": 0,
   "limitations": [
-    "Full reference comparison not run against v4; error threshold 0.001 not demonstrated",
-    "Only three final audio tests",
-    "Instrument classes remain coarse and provisional",
-    "No independent aesthetic verification",
-    "Archive phase and transient priors are approximate and not validated independently",
-    "Live deployment not verified"
-  ]
+    "No 0.001 full spectrogram match for independent instrument generation",
+    "Aggregate mix distance does not establish perceptual quality",
+    "Only four final v5 six-second renders",
+    "No independent listening certification",
+    "Live Pages deployment unverified"
+  ],
+  "v4Prior": {
+    "symbolic": {
+      "genres": 18,
+      "passed": 18,
+      "unique": 18,
+      "exactSelectedSeedReproduction": 18,
+      "doubleCoverage": 1,
+      "musicianshipRange": [
+        44,
+        65
+      ],
+      "seconds": 6,
+      "scope": "scheduled notes, symbolic only"
+    },
+    "audio": [
+      {
+        "genre": "Intimate piano",
+        "frames": 264600,
+        "peak": 0.8912509083747864,
+        "rms": 0.10631008802297044,
+        "fingerprint": "5275d36704dcf937"
+      },
+      {
+        "genre": "Ambient cinematic",
+        "frames": 264600,
+        "peak": 0.8843206763267517,
+        "rms": 0.18284865330505368,
+        "fingerprint": "e71695dd0b0f1841"
+      },
+      {
+        "genre": "Warm jazz",
+        "frames": 264600,
+        "peak": 0.8892826437950134,
+        "rms": 0.1587271208258809,
+        "fingerprint": "7ff84d11d950a979"
+      }
+    ]
+  },
+  "benchmark": {
+    "observations": 1480,
+    "folds": [
+      770,
+      710
+    ],
+    "pooled": [
+      0.4609482863,
+      0.4630885088
+    ],
+    "conditional": [
+      0.4399354257,
+      0.4400616966
+    ],
+    "metric": "normalized L1 spectral magnitude of event envelopes",
+    "reference": "Brooklyn reference-control reconstruction",
+    "audio": [
+      {
+        "genre": "Indie instrumental",
+        "frames": 264600,
+        "peak": 0.8912509083747864,
+        "rms": 0.16312878551421944,
+        "score": 61,
+        "mix": {
+          "before": 0.28949286021019915,
+          "after": 0.0801356092197542,
+          "accepted": true
+        }
+      },
+      {
+        "genre": "Acoustic folk",
+        "frames": 264600,
+        "peak": 0.8653596639633179,
+        "rms": 0.15864281134105793,
+        "score": 60,
+        "mix": {
+          "before": 0.4914690222687209,
+          "after": 0.17579658764554218,
+          "accepted": true
+        }
+      },
+      {
+        "genre": "Dream pop",
+        "frames": 264600,
+        "peak": 0.8912509083747864,
+        "rms": 0.14165852647846439,
+        "score": 62,
+        "mix": {
+          "before": 0.36484704084214314,
+          "after": 0.16542209757673482,
+          "accepted": true
+        }
+      },
+      {
+        "genre": "Intimate piano",
+        "frames": 264600,
+        "peak": 0.8912509083747864,
+        "rms": 0.16590068341331757,
+        "score": 45,
+        "mix": null
+      }
+    ]
+  }
 }
