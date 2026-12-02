@@ -1,4 +1,4 @@
-/* Corpus Composer v1 */
+/* Corpus Composer v3 — symbolic composition only, physical renderer in physical.mjs */
 const CorpusComposer=(function createEngine(){
 const C=(x,a,b)=>Math.max(a,Math.min(b,x)),M=(x,n)=>((x%n)+n)%n,L=(a,b,t)=>a+(b-a)*t,H=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 function rng(s){let a=H("a|"+s),b=H("b|"+s),c=H("c|"+s),d=H("d|"+s);const next=()=>{a|=0;b|=0;c|=0;d|=0;let t=(a+b|0)+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=c<<21|c>>>11;c=c+t|0;return(t>>>0)/4294967296};for(let i=0;i<16;i++)next();return next}
@@ -38,15 +38,15 @@ function blendModern(base,profiles,mode,bpm,density){
 function compose(G,opt={}){
  if(!G?.byMode||!G.scores)throw Error("Missing historical grammar");
  const genre=opt.genre||"Intimate piano",s=styles[genre];if(!s)throw Error("Unknown genre");
- const [lo,hi,minorChance,density,wet,decay,lead,support,groove]=s;
- const seed=String(opt.seed??"1"),r=rng(seed+"|"+genre),seconds=C(Number(opt.seconds)||30,6,180),intensity=C(Number(opt.intensity??.65),.1,1),minor=r()<minorChance,mode=minor?"min":"maj",scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=pick(r,[0,2,3,4,5,7,9,10,11]),targetBpm=uniform(r,lo,hi),bars=Math.max(2,Math.round((seconds-.35)*targetBpm/240)),beat=(seconds-.35)/(bars*4),bar=4*beat,bpm=Math.round(600/beat)/10,notes=[],chords=[],motifs=[];
+ const [lo,hi,minorChance,density0,wet,decay,lead,support,groove]=s,K=opt.knowledge,ops=opt.knowledgeOps,density=K?.joint?.writing?C(.35*density0+.65*K.joint.writing.activity,.15,.65):density0;
+ const seed=String(opt.seed??"1"),r=rng(seed+"|"+genre),seconds=C(Number(opt.seconds)||30,6,180),intensity=C(Number(opt.intensity??.65),.1,1),minor=r()<(K?C(.50*minorChance+.50*(1-K.majorProbability),.05,.95):minorChance),mode=minor?"min":"maj",scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=pick(r,[0,2,3,4,5,7,9,10,11]),targetBpm=K?C(.60*K.tempo+.40*uniform(r,lo,hi),lo,hi):uniform(r,lo,hi),bars=Math.max(2,Math.round((seconds-.35)*targetBpm/240)),beat=(seconds-.35)/(bars*4),bar=4*beat,bpm=Math.round(600/beat)/10,notes=[],chords=[],motifs=[];
  const g=blendModern(G.byMode[mode],opt.modernGrammar,mode,targetBpm,density);
  const degree=d=>scale[M(d,7)]+12*Math.floor(d/7),pc=d=>M(degree(d),12),isJazz=/jazz|soul|Bossa|Lo-fi/.test(genre);
  const add=(role,t,d,p,v,art="normal")=>{t=Math.max(0,t);if(t>=seconds-.03||d<=.025)return;notes.push({role,t:+t.toFixed(5),d:+Math.min(d,seconds-t).toFixed(5),p,v:+C(v,.03,1).toFixed(4),art})};
  let bp=null;
  for(let k=0;k<40;k++){
   let path=[pick(r,[0,0,0,5,3])],quality=0;
-  for(let b=1;b<bars;b++){let prev=path.at(-1),a=minor?[0,2,3,4,5,6]:[0,1,2,3,4,5],d=b===bars-1?0:b===bars-2&&bars>3?pick(r,[3,4,4,5]):b>=4&&b%8<3&&r()<.62?path[b%4]:weighted(r,a,a.map(d=>(1+(g.chords[pc(prev)+","+pc(d)]||0)**.38)*(d===prev?.42:1)*(d===4&&b%4!==3?.7:1)*(d===0&&b%4===3?1.6:1)));path.push(d);quality+=Math.log1p(g.chords[pc(prev)+","+pc(d)]||0)*.07-(d===prev?.4:0)}
+  for(let b=1;b<bars;b++){let prev=path.at(-1),a=minor?[0,2,3,4,5,6]:[0,1,2,3,4,5],d=b===bars-1?0:b===bars-2&&bars>3?pick(r,[3,4,4,5]):b>=4&&b%8<3&&r()<.62?path[b%4]:weighted(r,a,a.map(d=>(1+(g.chords[pc(prev)+","+pc(d)]||0)**.38)*(ops?.chordWeight?ops.chordWeight(pc(prev),pc(d)-pc(prev)):1)*(d===prev?.42:1)*(d===4&&b%4!==3?.7:1)*(d===0&&b%4===3?1.6:1)));path.push(d);quality+=Math.log1p(g.chords[pc(prev)+","+pc(d)]||0)*.07-(d===prev?.4:0)}
   quality+=Math.min(4,new Set(path).size)*.6-Math.max(0,new Set(path).size-5)*.7+r()*.8;if(!bp||quality>bp.quality)bp={path,quality};
  }
  let prev=[48+root,55+root,60+root,64+root];
@@ -55,7 +55,7 @@ function compose(G,opt={}){
   for(let inv=0;inv<4;inv++)for(let low=45;low<=59;low++){let p=low+M(classes[inv]-low,12);if(p>60)continue;let v=[p];for(let j=1;j<4;j++){let z=v.at(-1)+1;v.push(z+M(classes[(inv+j)%4]-z,12))}if(v[3]>75)continue;let cost=v.reduce((a,x,j)=>a+Math.abs(x-prev[j]),0)+Math.abs(v[0]-53)*.3;for(let j=1;j<4;j++){let diff=v[j]-v[j-1];if(diff<2&&v[j]<59)cost+=8;if(diff>9)cost+=2}if(!best||cost<best.cost)best={v,cost}}
   prev=best?.v||prev;chords.push({bar:b,degree:d,tones:prev,bass:36+M(root+degree(d)-36,12),classes});
  }
- const pool=density<.29?patterns.slice(7):patterns.slice(0,8),rhA=pick(r,pool),rhB=pick(r,pool),rhC=pick(r,pool),rhD=pick(r,pool);
+ const pool=density<.29?patterns.slice(7):patterns.slice(0,8),learned=()=>{const a=ops?.phraseCells?.(K,{hold:K?.joint?.performance?.hold??.82},4,r,'statement');return a?.length>=2?a.map(x=>x[0]):pick(r,pool)},rhA=learned(),rhB=learned(),rhC=learned(),rhD=learned();
  function search(start,reference,variant,preceding){
   let best=null,end=Math.min(bars,start+2);
   for(let trial=0;trial<48;trial++){
@@ -67,9 +67,9 @@ function compose(G,opt={}){
      for(let p=60;p<=79;p++)if(scale.includes(M(p-root,12))&&(ch.classes.includes(M(p,12))||(!strong&&!ending)))a.push(p);
      if(b===bars-1)a=a.filter(p=>[0,minor?3:4,7].includes(M(p-root,12)));
      let target=reference?.[seq.length%reference.length]?.p;if(target!==undefined&&variant)target+=seq.length<2?2:-1;
-     let p=weighted(r,a,a.map(p=>{let d=p-last;return Math.exp(-.23*Math.abs(d)-Math.max(0,Math.abs(d)-5)*.55-(d===0?.5:0)-Math.abs(p-69)*.04)*(1+(g.interval[d]||0)**.28)*(1+(g.pairs[delta+","+d]||0)**.24)*(1+(g.degree[pc(ch.degree)+","+(strong?1:0)+","+M(p-root-pc(ch.degree),12)]||0)**.18)*(target===undefined?1:Math.exp(-Math.abs(p-target)*(variant?.44:.82)))}));
+     let p=weighted(r,a,a.map(p=>{let d=p-last;return Math.exp(-.23*Math.abs(d)-Math.max(0,Math.abs(d)-5)*.55-(d===0?.5:0)-Math.abs(p-69)*.04)*(1+(g.interval[d]||0)**.28)*(1+(g.pairs[delta+","+d]||0)**.24)*(1+(g.degree[pc(ch.degree)+","+(strong?1:0)+","+M(p-root-pc(ch.degree),12)]||0)**.18)*(target===undefined?1:Math.exp(-Math.abs(p-target)*(variant?.44:.82)))*Math.exp(-1.4*(ops?.pitchCost?ops.pitchCost(K,p,last,delta,b*4+q,root,{pcs:ch.classes},(times[j+1]??4)-q):0))}));
      let d=p-last;score+=Math.log1p(g.pairs[delta+","+d]||0)*.1-Math.max(0,Math.abs(d)-5)*.8+(ch.classes.includes(M(p,12))?.6:0);if(seq.length>=2&&seq.at(-1).p===p&&seq.at(-2).p===p)score-=2;
-     let duration=((times[j+1]??4)-q)*uniform(r,.72,.98);seq.push({b,q,p,duration});last=p;delta=d;
+     let duration=((times[j+1]??4)-q)*C((K?.joint?.performance?.hold??.84)*uniform(r,.88,1.12),.58,.98);seq.push({b,q,p,duration});last=p;delta=d;
     }
    }
    let range=Math.max(...seq.map(x=>x.p))-Math.min(...seq.map(x=>x.p));score+=Math.min(7,range)*.32-Math.max(0,range-12)*.8+new Set(seq.map(x=>x.p)).size*.16+r()*.9;if(reference)score+=seq.reduce((z,n,j)=>z+Math.max(0,3-Math.abs(n.p-reference[j%reference.length].p)),0)*.1;
@@ -78,7 +78,7 @@ function compose(G,opt={}){
   return best.seq;
  }
  let theme=null,preceding=null;for(let b=0;b<bars;b+=2){let k=Math.floor(b/2)%4,seq=search(b,k===2?null:theme,k===2?2:k===1?1:0,preceding);if(!theme)theme=seq;preceding=seq.at(-1).p;motifs.push({bar:b,type:["statement","answer","contrast","return"][k],notes:seq})}
- const time=(q,role)=>q*beat+(q%1===.5&&isJazz?.035*beat:0)+uniform(r,-.009,.009)+(role==="snare"?.011:0);
+ const time=(q,role)=>q*beat+(q%1===.5&&isJazz?.035*beat:0)+uniform(r,-(K?C((K.joint?.targets?.grid??18)/2200,.004,.018):.009),(K?C((K.joint?.targets?.grid??18)/2200,.004,.018):.009))+(role==="snare"?.011:0);
  for(let b=0;b<bars;b++){
   let t=b*bar,ch=chords[b],last=b===bars-1,v=(.78+.16*Math.sin(Math.PI*(b+.5)/bars))*(.65+.35*intensity);
   add(groove==="none"&&lead==="piano"?"piano":"bass",t,beat*(last?3.4:3.7),ch.bass,v*.7,"legato");
@@ -97,7 +97,7 @@ function compose(G,opt={}){
  // Merge overlapping identical-role, identical-pitch gestures rather than retriggering a second copy.
  const lastNote=new Map(),combined=[];for(const n of notes){const key=n.role+"|"+n.p,p=lastNote.get(key);if(p&&n.t<p.t+p.d-.022&&!["kick","snare","hat"].includes(n.role)){p.d=Math.min(seconds-p.t,Math.max(p.d,n.t+n.d-p.t));p.v=Math.max(p.v,n.v);continue}combined.push(n);lastNote.set(key,n)}notes.splice(0,notes.length,...combined);
  const signature=JSON.stringify([bp.path,motifs.map(m=>m.notes.map(n=>[n.b,n.q,n.p-root,Math.round(n.duration*8)])),bpm,lead,support,groove]);
- const timbre={pluck:pick(r,[0,1,2,5,6]),air:pick(r,[1,4,6,7]),bass:pick(r,[0,3,4,5,7])};return {timbre,seed,genre,seconds,bpm,beat,mode,key:names[root]+(minor?" minor":" major"),root,chords,motifs,notes,fingerprint:H(signature).toString(16).padStart(8,"0")+H([...signature].reverse().join("")).toString(16).padStart(8,"0"),production:{wet,decay:C(decay*Math.sqrt(100/bpm),.6,3.8),width:.65+wet*.9,density},grammarScores:G.scores,modernGrammarSources:g.modernSources||0};
+ return {seed,genre,seconds,bpm,beat,mode,key:names[root]+(minor?" minor":" major"),root,chords,motifs,notes,fingerprint:H(signature).toString(16).padStart(8,"0")+H([...signature].reverse().join("")).toString(16).padStart(8,"0"),production:{wet,decay:C(decay*Math.sqrt(100/bpm),.6,3.8),width:.65+wet*.9,density},grammarScores:G.scores,modernGrammarSources:K?67:g.modernSources||0,corpusFamily:K?.group??null};
 }
 function wav(left,right,sr){const n=left.length,b=new ArrayBuffer(44+n*4),v=new DataView(b),str=(i,s)=>{for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j))};str(0,"RIFF");v.setUint32(4,36+n*4,true);str(8,"WAVE");str(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,n*4,true);for(let i=0;i<n;i++){v.setInt16(44+i*4,Math.round(C(left[i],-1,1)*32767),true);v.setInt16(46+i*4,Math.round(C(right[i],-1,1)*32767),true)}return b}
 function verify(G){let ids=new Set(),count=0;for(const genre of Object.keys(styles))for(let k=0;k<12;k++){const opt={genre,seed:"test-"+k,seconds:[6,25,60][k%3]},x=compose(G,opt),y=compose(G,opt);if(JSON.stringify(x)!==JSON.stringify(y)||ids.has(x.fingerprint)||!x.notes.length||x.chords.at(-1).degree!==0||x.notes.some(e=>e.t<0||e.t>=x.seconds||e.d<=0||!Number.isFinite(e.v)||e.p<21||e.p>108))throw Error("Composition failed "+genre+" "+k);ids.add(x.fingerprint);count++;}return {count,unique:ids.size,scope:"Determinism, note bounds, tonal ending and distinct composition fingerprints. No aesthetic certification."}}
