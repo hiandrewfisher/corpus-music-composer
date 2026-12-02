@@ -68,11 +68,11 @@ function compose(G,opt={}){
      if(b===bars-1)a=a.filter(p=>[0,minor?3:4,7].includes(M(p-root,12)));
      let target=reference?.[seq.length%reference.length]?.p;if(target!==undefined&&variant)target+=seq.length<2?2:-1;
      let p=weighted(r,a,a.map(p=>{let d=p-last;return Math.exp(-.23*Math.abs(d)-Math.max(0,Math.abs(d)-5)*.55-(d===0?.5:0)-Math.abs(p-69)*.04)*(1+(g.interval[d]||0)**.28)*(1+(g.pairs[delta+","+d]||0)**.24)*(1+(g.degree[pc(ch.degree)+","+(strong?1:0)+","+M(p-root-pc(ch.degree),12)]||0)**.18)*(target===undefined?1:Math.exp(-Math.abs(p-target)*(variant?.44:.82)))*Math.exp(-1.4*(ops?.pitchCost?ops.pitchCost(K,p,last,delta,b*4+q,root,{pcs:ch.classes},(times[j+1]??4)-q):0))}));
-     let d=p-last;score+=Math.log1p(g.pairs[delta+","+d]||0)*.1-Math.max(0,Math.abs(d)-5)*.8+(ch.classes.includes(M(p,12))?.6:0);if(seq.length>=2&&seq.at(-1).p===p&&seq.at(-2).p===p)score-=2;
+     let d=p-last;score+=(seq.length&&Math.abs(delta)>5&&Math.sign(d)===Math.sign(delta)?-.65:0)+(ending&&Math.abs(d)<=2?.45:0)+Math.log1p(g.pairs[delta+","+d]||0)*.1-Math.max(0,Math.abs(d)-5)*.8+(ch.classes.includes(M(p,12))?.6:0);if(seq.length>=2&&seq.at(-1).p===p&&seq.at(-2).p===p)score-=2;
      let duration=((times[j+1]??4)-q)*C((K?.joint?.performance?.hold??.84)*uniform(r,.88,1.12),.58,.98);seq.push({b,q,p,duration});last=p;delta=d;
     }
    }
-   let range=Math.max(...seq.map(x=>x.p))-Math.min(...seq.map(x=>x.p));score+=Math.min(7,range)*.32-Math.max(0,range-12)*.8+new Set(seq.map(x=>x.p)).size*.16+r()*.9;if(reference)score+=seq.reduce((z,n,j)=>z+Math.max(0,3-Math.abs(n.p-reference[j%reference.length].p)),0)*.1;
+   let range=Math.max(...seq.map(x=>x.p))-Math.min(...seq.map(x=>x.p)),peakAt=seq.findIndex(x=>x.p===Math.max(...seq.map(y=>y.p)))/Math.max(1,seq.length-1);score+=.65*(1-Math.abs(peakAt-.62));if(reference&&seq.length>2){let n=Math.min(seq.length,reference.length)-1,match=0;for(let i=0;i<n;i++){let a=seq[i+1].p-seq[i].p,b=reference[i+1].p-reference[i].p;match+=Math.sign(a)===Math.sign(b)?1:0}score+=1.5*match/Math.max(1,n)}score+=Math.min(7,range)*.32-Math.max(0,range-12)*.8+new Set(seq.map(x=>x.p)).size*.16+r()*.9;if(reference)score+=seq.reduce((z,n,j)=>z+Math.max(0,3-Math.abs(n.p-reference[j%reference.length].p)),0)*.1;
    if(!best||score>best.score)best={seq,score};
   }
   return best.seq;
@@ -80,11 +80,11 @@ function compose(G,opt={}){
  let theme=null,preceding=null;for(let b=0;b<bars;b+=2){let k=Math.floor(b/2)%4,seq=search(b,k===2?null:theme,k===2?2:k===1?1:0,preceding);if(!theme)theme=seq;preceding=seq.at(-1).p;motifs.push({bar:b,type:["statement","answer","contrast","return"][k],notes:seq})}
  const time=(q,role)=>q*beat+(q%1===.5&&isJazz?.035*beat:0)+uniform(r,-(K?C((K.joint?.targets?.grid??18)/2200,.004,.018):.009),(K?C((K.joint?.targets?.grid??18)/2200,.004,.018):.009))+(role==="snare"?.011:0);
  for(let b=0;b<bars;b++){
-  let t=b*bar,ch=chords[b],last=b===bars-1,v=(.78+.16*Math.sin(Math.PI*(b+.5)/bars))*(.65+.35*intensity);
+  let t=b*bar,ch=chords[b],last=b===bars-1,arc=K?.temporal?.arc,arcIndex=1+5*b/Math.max(1,bars-1),arcDb=arc?.length>=7?C(arc[Math.min(6,Math.round(arcIndex))]-arc.slice(1,7).reduce((x,y)=>x+y,0)/6,-3,3):0,v=(.78+.16*Math.sin(Math.PI*(b+.5)/bars))*(.65+.35*intensity)*10**(arcDb*.12/20);
   add(groove==="none"&&lead==="piano"?"piano":"bass",t,beat*(last?3.4:3.7),ch.bass,v*.7,"legato");
   if(!last&&groove!=="none"&&groove!=="soft")add("bass",t+time(2.5,"bass"),beat*.8,ch.bass+(r()<.3?7:0),v*.39);
   ch.tones.slice(0,3).forEach((p,j)=>add(support,t+j*.018,beat*3.5,p,v*(.46-j*.04),"legato"));
-  if(!last&&density>.30){let order=pick(r,[[0,2,1,2],[0,1,2,1],[1,0,2,1]]);(groove==="bossa"?[.5,1.5,2.75,3.5]:[0,.75,2,2.75]).forEach((q,j)=>add(lead,t+time(q,lead),beat*uniform(r,.48,.92),ch.tones[order[j]]+(lead==="pluck"?12:0),v*uniform(r,.22,.36),"soft"))}
+  if(!last&&density>.30){let order=pick(r,[[0,2,1,2],[0,1,2,1],[1,0,2,1]]),native=ops?.nativeCells?.(K,seed,'pulse',Math.floor(b/2)*2,4),rh=groove==='bossa'?[.5,1.5,2.75,3.5]:native?.length>=3?native.filter(x=>x.t<=3.75).sort((a,b)=>b.accent-a.accent).slice(0,4).sort((a,b)=>a.t-b.t).map(x=>x.t):[0,.75,2,2.75];rh.forEach((q,j)=>add(lead,t+time(q,lead),beat*uniform(r,.48,.92),ch.tones[order[j%4]]+(lead==="pluck"?12:0),v*uniform(r,.20,.34),"soft"))}
   if(groove!=="none"){let kicks=groove==="soft"?[0]:groove==="bossa"?[0,1.5,2.5]:groove==="funk"?[0,1.5,2,3.5]:[0,2,2.75];kicks.forEach(q=>{if(!last||q===0)add("kick",t+time(q,"kick"),.22,36,v*(q===0?.72:.45))});if(!last&&groove!=="soft"){(groove==="bossa"?[1.5,3]:[1,3]).forEach(q=>add("snare",t+time(q,"snare"),.13,52,v*.42));for(let j=0;j<8;j++)if(j%2===0||r()<density+.2)add("hat",t+time(j/2,"hat"),.07,83,v*(j%2?.23:.37))}}
  }
  for(const m of motifs)for(let j=0;j<m.notes.length;j++){let {b,q,p,duration}=m.notes[j],ch=chords[b],t=b*bar+time(q,lead),v=(.72+.15*Math.sin(Math.PI*(b+1)/bars))*(.7+.3*intensity)*uniform(r,.84,1.06);
