@@ -4,223 +4,228 @@
   "rendered": [
     {
       "genre": "Intimate piano",
-      "peak": 0.4887,
+      "peak": 0.4962,
       "rms": 0.128
     },
     {
       "genre": "Modern classical",
-      "peak": 0.4612,
+      "peak": 0.4734,
       "rms": 0.128
     },
     {
       "genre": "Ambient cinematic",
-      "peak": 0.4174,
+      "peak": 0.4238,
       "rms": 0.128
     },
     {
       "genre": "Hopeful cinematic",
-      "peak": 0.4773,
+      "peak": 0.4932,
       "rms": 0.128
     },
     {
       "genre": "Minimalist",
-      "peak": 0.482,
+      "peak": 0.4918,
       "rms": 0.128
     },
     {
       "genre": "Acoustic folk",
-      "peak": 0.4924,
+      "peak": 0.5281,
       "rms": 0.128
     },
     {
       "genre": "Indie instrumental",
-      "peak": 0.5026,
+      "peak": 0.4939,
       "rms": 0.128
     },
     {
       "genre": "Dream pop",
-      "peak": 0.4916,
+      "peak": 0.5167,
       "rms": 0.128
     },
     {
       "genre": "Warm jazz",
-      "peak": 0.415,
+      "peak": 0.4129,
       "rms": 0.128
     },
     {
       "genre": "Bossa nova",
-      "peak": 0.4546,
+      "peak": 0.458,
       "rms": 0.128
     },
     {
       "genre": "Neo-soul",
-      "peak": 0.4423,
+      "peak": 0.4535,
       "rms": 0.128
     },
     {
       "genre": "Lo-fi",
-      "peak": 0.5299,
+      "peak": 0.5245,
       "rms": 0.128
     },
     {
       "genre": "Downtempo",
-      "peak": 0.4415,
+      "peak": 0.4239,
       "rms": 0.128
     },
     {
       "genre": "Organic electronic",
-      "peak": 0.4887,
+      "peak": 0.4603,
       "rms": 0.128
     },
     {
       "genre": "Ambient electronic",
-      "peak": 0.3969,
+      "peak": 0.4052,
       "rms": 0.128
     },
     {
       "genre": "Uplifting corporate",
-      "peak": 0.5494,
+      "peak": 0.5506,
       "rms": 0.128
     },
     {
       "genre": "Funk groove",
-      "peak": 0.5693,
+      "peak": 0.5529,
       "rms": 0.128
     },
     {
       "genre": "Documentary tension",
-      "peak": 0.3902,
+      "peak": 0.4009,
       "rms": 0.128
     }
   ],
   "sampleRate": 12000,
   "scope": "Determinism, fingerprint diversity, note bounds, tonic ending, finite audio; not an aesthetic or spectral-reconstruction certification",
+  "grammar": {
+    "scores": 4418,
+    "notes": 431753,
+    "chordChanges": 68394
+  },
   "fullRate": {
     "sampleRate": 44100,
     "shortRenders": [
       {
         "genre": "Intimate piano",
         "frames": 264600,
-        "peak": 0.58046,
+        "peak": 0.5956279746829792,
         "rms": 0.128,
         "fingerprint": "ae86bbd295ac1938"
       },
       {
         "genre": "Modern classical",
         "frames": 264600,
-        "peak": 0.53449,
+        "peak": 0.5563780641107839,
         "rms": 0.128,
         "fingerprint": "3153fd79a95a7aa9"
       },
       {
         "genre": "Ambient cinematic",
         "frames": 264600,
-        "peak": 0.40325,
+        "peak": 0.40936188868283546,
         "rms": 0.128,
         "fingerprint": "2957bbf0ad5f5e48"
       },
       {
         "genre": "Hopeful cinematic",
         "frames": 264600,
-        "peak": 0.52382,
+        "peak": 0.5314334398691871,
         "rms": 0.128,
         "fingerprint": "869052a5677e75e9"
       },
       {
         "genre": "Minimalist",
         "frames": 264600,
-        "peak": 0.48149,
+        "peak": 0.4657962857509682,
         "rms": 0.128,
         "fingerprint": "07c82579996a72d1"
       },
       {
         "genre": "Acoustic folk",
         "frames": 264600,
-        "peak": 0.4685,
+        "peak": 0.45592063619053025,
         "rms": 0.128,
         "fingerprint": "847ec36a372ab952"
       },
       {
         "genre": "Indie instrumental",
         "frames": 264600,
-        "peak": 0.49719,
+        "peak": 0.49531837449570304,
         "rms": 0.128,
         "fingerprint": "c9e8ccf32e66ab53"
       },
       {
         "genre": "Dream pop",
         "frames": 264600,
-        "peak": 0.50086,
+        "peak": 0.49836631527218317,
         "rms": 0.128,
         "fingerprint": "d1b08d638b72f183"
       },
       {
         "genre": "Warm jazz",
         "frames": 264600,
-        "peak": 0.59278,
+        "peak": 0.6128063051706805,
         "rms": 0.128,
         "fingerprint": "be491e9d905393b9"
       },
       {
         "genre": "Bossa nova",
         "frames": 264600,
-        "peak": 0.5076,
+        "peak": 0.5255956699568674,
         "rms": 0.128,
         "fingerprint": "9b611a01932824d5"
       },
       {
         "genre": "Neo-soul",
         "frames": 264600,
-        "peak": 0.45365,
+        "peak": 0.4584557595551232,
         "rms": 0.128,
         "fingerprint": "28db444d3a102371"
       },
       {
         "genre": "Lo-fi",
         "frames": 264600,
-        "peak": 0.53085,
+        "peak": 0.5360182198324971,
         "rms": 0.128,
         "fingerprint": "c2fa5d33688a5753"
       },
       {
         "genre": "Downtempo",
         "frames": 264600,
-        "peak": 0.44872,
+        "peak": 0.43687536134969235,
         "rms": 0.128,
         "fingerprint": "365232ba470b8a02"
       },
       {
         "genre": "Organic electronic",
         "frames": 264600,
-        "peak": 0.48601,
+        "peak": 0.4883067401386612,
         "rms": 0.128,
         "fingerprint": "ce0dd97af1706aba"
       },
       {
         "genre": "Ambient electronic",
         "frames": 264600,
-        "peak": 0.41171,
+        "peak": 0.418542533204751,
         "rms": 0.128,
         "fingerprint": "c668e1e2266307c4"
       },
       {
         "genre": "Uplifting corporate",
         "frames": 264600,
-        "peak": 0.53378,
+        "peak": 0.5520309242032719,
         "rms": 0.128,
         "fingerprint": "ec7060eca8e5e0b2"
       },
       {
         "genre": "Funk groove",
         "frames": 264600,
-        "peak": 0.5129,
+        "peak": 0.4835137269276737,
         "rms": 0.128,
         "fingerprint": "8765cdfe5fd615b8"
       },
       {
         "genre": "Documentary tension",
         "frames": 264600,
-        "peak": 0.38214,
+        "peak": 0.3839346388577211,
         "rms": 0.128,
         "fingerprint": "e1d2cb90443638a8"
       }
@@ -229,13 +234,8 @@
       "genre": "Modern classical",
       "seconds": 60,
       "frames": 2646000,
-      "peak": 0.5817999752073543,
+      "peak": 0.5942404855019603,
       "rms": 0.128
     }
-  },
-  "grammar": {
-    "scores": 4418,
-    "notes": 431753,
-    "chordChanges": 68394
   }
 }
