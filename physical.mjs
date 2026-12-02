@@ -6,6 +6,7 @@ import * as V9 from './music-knowledge/production-v9.mjs';
 import './studio-calibration.js';
 import './musicianship.js';
 import * as Benchmark from './benchmark.mjs';
+import * as Native from './music-knowledge/native-arrangement.mjs';
 const C=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),L=(a,b,t)=>a+(b-a)*t,TAU=2*Math.PI,hz=p=>440*2**((p-69)/12);
 function b64(s){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',a=[];let acc=0,b=0;for(const c of s){if(c==='=')break;const x=chars.indexOf(c);if(x<0)throw Error('Bad bank encoding');acc=(acc<<6)|x;b+=6;if(b>=8){b-=8;a.push((acc>>>b)&255)}}return Uint8Array.from(a)}
 // Small deterministic zlib decoder: accepts stored, fixed and dynamic DEFLATE,
@@ -19,17 +20,17 @@ const families={'Intimate piano':3,'Modern classical':0,'Ambient cinematic':3,'H
 export function knowledge(model,opt){const group=families[opt.genre];if(group==null)throw Error('Unknown genre');const k=K.generate(model,opt.seed,{family:group});return V9.extend(K.jointDirection(K.recordingDirection(k,opt.seed,{family:group,bpm:k.tempo},model)),C((opt.intensity??.65)*100,10,100))}
 
 export function selectScore(E,G,model,opt,recent=[],reject=[]){
- const k=knowledge(model,opt),ops={pitchCost:K.pitchCost,chordWeight:V9.chordWeight,phraseCells:K.phraseCells},candidates=[];let best=null;
- for(let i=0;i<(opt.selectedSeed?1:24);i++){let seed=opt.selectedSeed??(i?opt.seed+'|candidate|'+i:opt.seed),s=E.compose(G,{...opt,seed,knowledge:k,knowledgeOps:ops});if(reject.includes(s.fingerprint))continue;
+ const k=knowledge(model,opt),ops={pitchCost:K.pitchCost,chordWeight:V9.chordWeight,phraseCells:K.phraseCells,nativeCells:Native.cells},candidates=[];let best=null;
+ for(let i=0;i<(opt.selectedSeed?1:18);i++){let seed=opt.selectedSeed??(i?opt.seed+'|candidate|'+i:opt.seed),s=E.compose(G,{...opt,seed,knowledge:k,knowledgeOps:ops});if(reject.includes(s.fingerprint))continue;
  const melodic=s.notes.filter(n=>n.lane==='melody').map(n=>({t:n.t,B:n.t/s.beat,m:n.p,dur:n.d,d:n.d/s.beat,v:n.v,r:{name:'lead',kind:n.role},mel:1,phraseId:Math.floor((n.t+.016)/s.beat/8)}));
  const harmony=s.notes.filter(n=>n.lane!=='melody'&&!['kick','snare','hat'].includes(n.role)).map(n=>({t:n.t,B:n.t/s.beat,m:n.p,dur:n.d,d:n.d/s.beat,v:n.v,r:{name:n.role==='bass'?'bass':'keys'},harmonyVoice:true,harmonyParent:'lead',mel:2}));
  const percussion=s.notes.filter(n=>['kick','snare','hat'].includes(n.role)).map(n=>({t:n.t,B:n.t/s.beat,dur:n.d,v:n.v,n:n.role}));
  const proxy={bpm:s.bpm,key:s.root,notes:[...melodic,...harmony],hits:percussion,_cAt:B=>({pcs:s.chords[Math.min(s.chords.length-1,Math.max(0,Math.floor((B+.01)/4)))].classes}),meta:{key:s.key,detail:{keyPc:s.root,mode:s.mode,expression:{grammar:{role:'lead'}}}}};
  const melody=K.melodyReview(proxy,s.seconds),theme=K.thematicReview(proxy,s.seconds),novelty=K.noveltyReview(proxy,recent),corpus=K.compositionReview(k,proxy,s.seconds),grammar=V9.grammarReview(proxy.notes,'lead',s.root);
- const musicianship=globalThis.PBCMusicianship.report(proxy),quality=.23*melody.score+.24*theme.score+.17*novelty.score+.14*corpus.score+.08*grammar.score+.14*musicianship.scores.overall,pass=melody.pass&&theme.pass&&novelty.pass;
+ const musicianship=globalThis.PBCMusicianship.report(proxy),quality=.19*melody.score+.19*theme.score+.15*novelty.score+.12*corpus.score+.07*grammar.score+.28*musicianship.scores.overall,pass=melody.pass&&theme.pass&&novelty.pass;
  candidates.push({seed,quality,pass,melody:melody.score,theme:theme.score,novelty:novelty.score,coverage:theme.doubleCoverage});
  if(pass&&(!best||quality>best.quality))best={s,quality,review:{melody,theme,novelty,corpus,grammar,musicianship:musicianship.scores}};
- if(best&&i>=5&&best.quality>=84)break;
+ if(best&&i>=9&&best.quality>=85&&best.review.musicianship.overall>=80)break;
  }
  if(!best)throw Error('No composition passed the recovered melody, lower-harmony and novelty gates. Change seed or length. Best candidate: '+JSON.stringify(candidates.sort((a,b)=>b.quality-a.quality)[0]||null));
  best.s.requestSeed=opt.seed;best.s.reproductionSeed=JSON.stringify([opt.seed,best.s.seed]);best.s.review={...best.review,quality:best.quality,candidateCount:candidates.length};return {score:best.s,k};
