@@ -1,82 +1,83 @@
 {
-  "version": "3.1-physical",
-  "priorEvidence": {
-    "originalProfiles": 67,
-    "detailedRecordings": 56,
-    "harmonic": 40164,
-    "broadband": 17225,
-    "resonances": 143417,
-    "harmonicRelationships": 156068,
-    "spatialWindows": 24482
-  },
-  "modalBank": {
-    "observations": 1190,
-    "sourceTitles": 33,
-    "mechanisms": 7,
-    "states": 34,
-    "storedWaveformSamples": 0,
-    "checksum": "Adler32 passed"
+  "version": 4,
+  "archives": {
+    "notes": 1234,
+    "inharmonic": 548,
+    "broadband": 617,
+    "modalTrajectories": 35719,
+    "modalObservations": 252251,
+    "componentObservations": 197662,
+    "consolidatedRows": 2399,
+    "overlap": true,
+    "acceptedLowPitchMaps": 2,
+    "rejectedMaps": 6,
+    "heldout": [
+      [
+        [
+          0.4791,
+          0.4379
+        ],
+        [
+          0.49962,
+          0.43525
+        ]
+      ],
+      [
+        [
+          0.46552,
+          0.44535
+        ],
+        [
+          0.47989,
+          0.46211
+        ]
+      ]
+    ]
   },
   "symbolic": {
     "genres": 18,
     "passed": 18,
-    "twoLowerPitchClassCoverage": 1,
+    "unique": 18,
+    "exactSelectedSeedReproduction": 18,
+    "doubleCoverage": 1,
+    "musicianshipRange": [
+      44,
+      65
+    ],
     "seconds": 6,
-    "scope": "inherited symbolic proxies"
+    "scope": "scheduled notes, symbolic only"
   },
-  "finalAudio": [
+  "audio": [
     {
       "genre": "Intimate piano",
       "frames": 264600,
       "peak": 0.8912509083747864,
-      "rms": 0.14004346255596545,
-      "roles": [
-        "piano"
-      ],
-      "spectralProxy": 65.55632509087562,
-      "loudness": -14.009321840576927,
-      "fingerprint": "80228fa5c65a1421",
-      "deterministicScore": true
+      "rms": 0.10631008802297044,
+      "fingerprint": "5275d36704dcf937"
     },
     {
       "genre": "Ambient cinematic",
       "frames": 264600,
-      "peak": 0.8912509083747864,
-      "rms": 0.18185498876267855,
-      "roles": [
-        "bass",
-        "air",
-        "bow"
-      ],
-      "spectralProxy": 76.93134810619834,
-      "loudness": -12.41964436463288,
-      "fingerprint": "b93e105d516b53e9",
-      "deterministicScore": true
+      "peak": 0.8843206763267517,
+      "rms": 0.18284865330505368,
+      "fingerprint": "e71695dd0b0f1841"
     },
     {
       "genre": "Warm jazz",
       "frames": 264600,
-      "peak": 0.8912509083747864,
-      "rms": 0.15276105823661446,
-      "roles": [
-        "kick",
-        "bass",
-        "pluck",
-        "piano",
-        "hat",
-        "snare"
-      ],
-      "spectralProxy": 66.33319775467334,
-      "loudness": -13.97167881836712,
-      "fingerprint": "e847b6cec108f23a",
-      "deterministicScore": true
+      "peak": 0.8892826437950134,
+      "rms": 0.1587271208258809,
+      "fingerprint": "7ff84d11d950a979"
     }
   ],
+  "sampleRate": 44100,
+  "sourceWaveforms": 0,
   "limitations": [
-    "Full 18-genre final audio sweep not completed; first single run timed out",
-    "No full reference reconstruction verification",
-    "No independent listening certification",
-    "Live Pages not independently verified",
-    "Provisional acoustic mechanisms, not physical instrument identification"
+    "Full reference comparison not run against v4; error threshold 0.001 not demonstrated",
+    "Only three final audio tests",
+    "Instrument classes remain coarse and provisional",
+    "No independent aesthetic verification",
+    "Archive phase and transient priors are approximate and not validated independently",
+    "Live deployment not verified"
   ]
 }
