@@ -95,7 +95,7 @@ function compose(G,opt={}){
  }
  notes.sort((a,b)=>a.t-b.t||a.p-b.p||a.role.localeCompare(b.role));
  // Merge overlapping identical-role, identical-pitch gestures rather than retriggering a second copy.
- const lastNote=new Map(),combined=[];for(const n of notes){const key=n.role+"|"+n.p,p=lastNote.get(key);if(p&&n.t<p.t+p.d-.022&&!["kick","snare","hat"].includes(n.role)){p.d=Math.min(seconds-p.t,Math.max(p.d,n.t+n.d-p.t));p.v=Math.max(p.v,n.v);if(n.lane==="melody")p.lane="melody";else if(n.lane==="harmony"&&p.lane!=="melody")p.lane="harmony";continue}combined.push(n);lastNote.set(key,n)}notes.splice(0,notes.length,...combined);
+ const lastNote=new Map(),combined=[];for(const n of notes){const key=n.role+"|"+n.p,p=lastNote.get(key);if(p&&n.t<p.t+p.d-.022&&!["kick","snare","hat"].includes(n.role)){if(n.lane==="melody"){p.d=Math.max(0,n.t-p.t-.008)}else if(p.lane==="melody"){continue}else{p.d=Math.min(seconds-p.t,Math.max(p.d,n.t+n.d-p.t));p.v=Math.max(p.v,n.v);if(n.lane==="harmony")p.lane="harmony";continue}}combined.push(n);lastNote.set(key,n)}notes.splice(0,notes.length,...combined.filter(n=>n.d>.025));
  const signature=JSON.stringify([bp.path,motifs.map(m=>m.notes.map(n=>[n.b,n.q,n.p-root,Math.round(n.duration*8)])),bpm,lead,support,groove]);
  return {seed,genre,seconds,bpm,beat,mode,leadRole:lead,supportRole:support,key:names[root]+(minor?" minor":" major"),root,chords,motifs,notes,fingerprint:H(signature).toString(16).padStart(8,"0")+H([...signature].reverse().join("")).toString(16).padStart(8,"0"),production:{wet,decay:C(decay*Math.sqrt(100/bpm),.6,3.8),width:.65+wet*.9,density},grammarScores:G.scores,modernGrammarSources:K?67:g.modernSources||0,corpusFamily:K?.group??null};
 }
