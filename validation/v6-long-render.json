@@ -1,0 +1,18 @@
+{
+  "genre": "Indie instrumental",
+  "seconds": 30,
+  "frames": 1323000,
+  "peak": 0.8912509083747864,
+  "rms": 0.1566904959715266,
+  "score": 69,
+  "coverage": 1,
+  "bodyChoices": {
+    "pluck": "35",
+    "bass": "15"
+  },
+  "states": 22,
+  "before": 0.525277423838611,
+  "after": 0.05725749903733562,
+  "sourceWaveforms": 0,
+  "seed": "[\"v6-long-Indie instrumental\",\"v6-long-Indie instrumental|candidate|9\"]"
+}
