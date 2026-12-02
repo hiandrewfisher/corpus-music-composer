@@ -1,147 +1,461 @@
 {
-  "version": 5,
-  "archives": {
-    "notes": 1234,
-    "inharmonic": 548,
-    "broadband": 617,
-    "modalTrajectories": 35719,
-    "modalObservations": 252251,
-    "componentObservations": 197662,
-    "consolidatedRows": 2399,
-    "overlap": true,
-    "acceptedLowPitchMaps": 2,
-    "rejectedMaps": 6,
-    "heldout": [
-      [
-        [
-          0.4791,
-          0.4379
-        ],
-        [
-          0.49962,
-          0.43525
-        ]
-      ],
-      [
-        [
-          0.46552,
-          0.44535
-        ],
-        [
-          0.47989,
-          0.46211
-        ]
-      ]
-    ]
-  },
+  "version": 6,
   "sampleRate": 44100,
   "sourceWaveforms": 0,
-  "limitations": [
-    "No 0.001 full spectrogram match for independent instrument generation",
-    "Aggregate mix distance does not establish perceptual quality",
-    "Only four final v5 six-second renders",
-    "No independent listening certification",
-    "Live Pages deployment unverified"
-  ],
-  "v4Prior": {
-    "symbolic": {
-      "genres": 18,
-      "passed": 18,
-      "unique": 18,
-      "exactSelectedSeedReproduction": 18,
-      "doubleCoverage": 1,
-      "musicianshipRange": [
-        44,
-        65
-      ],
-      "seconds": 6,
-      "scope": "scheduled notes, symbolic only"
-    },
-    "audio": [
+  "reference": "Uploaded reference-controls-replica(2).wav, byte-identical to the previously generated Brooklyn reference-control reconstruction",
+  "acousticModels": {
+    "baseMechanisms": 7,
+    "additionalBrooklynResponseFamilies": 6,
+    "sourceRecordingsWithModernGrammar": 33,
+    "estimatedNoteEvents": 13385,
+    "estimatedChordChanges": 519,
+    "existingCorpusProfiles": 67
+  },
+  "audio": {
+    "seconds": 6,
+    "seedPrefix": "v6-all-",
+    "tests": [
       {
         "genre": "Intimate piano",
-        "frames": 264600,
+        "score": 50,
+        "acoustic": 83.92191099083972,
+        "before": 0.3930593984423073,
+        "after": 0.11585844028811483,
         "peak": 0.8912509083747864,
-        "rms": 0.10631008802297044,
-        "fingerprint": "5275d36704dcf937"
+        "states": 10,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Modern classical",
+        "score": 53,
+        "acoustic": 80.30273535973656,
+        "before": 0.34576171977732134,
+        "after": 0.1757293934276877,
+        "peak": 0.8912509083747864,
+        "states": 16,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
       },
       {
         "genre": "Ambient cinematic",
-        "frames": 264600,
-        "peak": 0.8843206763267517,
-        "rms": 0.18284865330505368,
-        "fingerprint": "e71695dd0b0f1841"
+        "score": 54,
+        "acoustic": 77.83362364849063,
+        "before": 0.36086161520152327,
+        "after": 0.1248462850870896,
+        "peak": 0.8792243003845215,
+        "states": 18,
+        "joined": 3,
+        "bodies": {},
+        "modern": 33
       },
       {
-        "genre": "Warm jazz",
-        "frames": 264600,
-        "peak": 0.8892826437950134,
-        "rms": 0.1587271208258809,
-        "fingerprint": "7ff84d11d950a979"
-      }
-    ]
-  },
-  "benchmark": {
-    "observations": 1480,
-    "folds": [
-      770,
-      710
-    ],
-    "pooled": [
-      0.4609482863,
-      0.4630885088
-    ],
-    "conditional": [
-      0.4399354257,
-      0.4400616966
-    ],
-    "metric": "normalized L1 spectral magnitude of event envelopes",
-    "reference": "Brooklyn reference-control reconstruction",
-    "audio": [
+        "genre": "Hopeful cinematic",
+        "score": 64,
+        "acoustic": 93.54306383997397,
+        "before": 0.27730321383833484,
+        "after": 0.051108623414750226,
+        "peak": 0.8223453760147095,
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
       {
-        "genre": "Indie instrumental",
-        "frames": 264600,
+        "genre": "Minimalist",
+        "score": 51,
+        "acoustic": 83.33209211127937,
+        "before": 0.42299940046929696,
+        "after": 0.14980758851834053,
         "peak": 0.8912509083747864,
-        "rms": 0.16312878551421944,
-        "score": 61,
-        "mix": {
-          "before": 0.28949286021019915,
-          "after": 0.0801356092197542,
-          "accepted": true
-        }
+        "states": 16,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
       },
       {
         "genre": "Acoustic folk",
-        "frames": 264600,
-        "peak": 0.8653596639633179,
-        "rms": 0.15864281134105793,
-        "score": 60,
-        "mix": {
-          "before": 0.4914690222687209,
-          "after": 0.17579658764554218,
-          "accepted": true
-        }
+        "score": 58,
+        "acoustic": 85.4814664613539,
+        "before": 0.31827027799182356,
+        "after": 0.03890163655214607,
+        "peak": 0.8009077906608582,
+        "states": 18,
+        "joined": 0,
+        "bodies": {
+          "pluck": "35",
+          "bass": "39"
+        },
+        "modern": 33
+      },
+      {
+        "genre": "Indie instrumental",
+        "score": 61,
+        "acoustic": 69.55788033918907,
+        "before": 0.38101245021693764,
+        "after": 0.06177323220367568,
+        "peak": 0.8912509083747864,
+        "states": 22,
+        "joined": 0,
+        "bodies": {
+          "pluck": "35",
+          "bass": "39"
+        },
+        "modern": 33
       },
       {
         "genre": "Dream pop",
-        "frames": 264600,
-        "peak": 0.8912509083747864,
-        "rms": 0.14165852647846439,
-        "score": 62,
-        "mix": {
-          "before": 0.36484704084214314,
-          "after": 0.16542209757673482,
-          "accepted": true
-        }
+        "score": 60,
+        "acoustic": 93.09414118932912,
+        "before": 0.275999599556721,
+        "after": 0.04162559813876762,
+        "peak": 0.8770493865013123,
+        "states": 18,
+        "joined": 0,
+        "bodies": {
+          "pluck": "35",
+          "bass": "39"
+        },
+        "modern": 33
       },
       {
-        "genre": "Intimate piano",
-        "frames": 264600,
+        "genre": "Warm jazz",
+        "score": 66,
+        "acoustic": 83.59561327532919,
+        "before": 0.24278396876413774,
+        "after": 0.12305959996833515,
         "peak": 0.8912509083747864,
-        "rms": 0.16590068341331757,
-        "score": 45,
-        "mix": null
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Bossa nova",
+        "score": 65,
+        "acoustic": 82.919051367936,
+        "before": 0.30495639768099614,
+        "after": 0.1489240918813357,
+        "peak": 0.8912509083747864,
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Neo-soul",
+        "score": 56,
+        "acoustic": 59.09703716763137,
+        "before": 0.20501866601986773,
+        "after": 0.03965258281868623,
+        "peak": 0.8912509083747864,
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Lo-fi",
+        "score": 67,
+        "acoustic": 77.37916791112308,
+        "before": 0.16735033374302036,
+        "after": 0.11150455051140108,
+        "peak": 0.8912509083747864,
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Downtempo",
+        "score": 57,
+        "acoustic": 61.095124188142755,
+        "before": 0.07642057095470485,
+        "after": 0.017994757069985854,
+        "peak": 0.8912509083747864,
+        "states": 18,
+        "joined": 4,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Organic electronic",
+        "score": 62,
+        "acoustic": 73.47765571525505,
+        "before": 0.3268447832747092,
+        "after": 0.09231046158844211,
+        "peak": 0.8912509083747864,
+        "states": 18,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Ambient electronic",
+        "score": 50,
+        "acoustic": 90.1118147533799,
+        "before": 0.16826739820266448,
+        "after": 0.08645468507012528,
+        "peak": 0.8912509083747864,
+        "states": 18,
+        "joined": 3,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Uplifting corporate",
+        "score": 63,
+        "acoustic": 63.47119471790409,
+        "before": 0.34914305385936345,
+        "after": 0.04588971034561723,
+        "peak": 0.8912509083747864,
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Funk groove",
+        "score": 61,
+        "acoustic": 67.04146612796842,
+        "before": 0.26893802294065805,
+        "after": 0.14193067008628887,
+        "peak": 0.8912509083747864,
+        "states": 22,
+        "joined": 0,
+        "bodies": {},
+        "modern": 33
+      },
+      {
+        "genre": "Documentary tension",
+        "score": 61,
+        "acoustic": 91.60456206409356,
+        "before": 0.1877564256755517,
+        "after": 0.07692400007675118,
+        "peak": 0.8912509083747864,
+        "states": 18,
+        "joined": 3,
+        "bodies": {},
+        "modern": 33
       }
-    ]
-  }
+    ],
+    "passed": 18,
+    "meanBefore": 0.28181929425610774,
+    "meanAfter": 0.09134977261375228,
+    "metric": "Half-L1 distance between normalized aggregate mid spectral band energy and designated corpus target, pre versus post adaptive spectral balance. Not time-aligned reference reconstruction, not comparison against a previous software version."
+  },
+  "longScores": {
+    "seconds": 30,
+    "tests": [
+      {
+        "genre": "Intimate piano",
+        "score": 63,
+        "quality": 86.28565457108101,
+        "coverage": 0.9473684210526315,
+        "acoustic": 86.35491197882254,
+        "notes": 85,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Modern classical",
+        "score": 64,
+        "quality": 86.61461524225827,
+        "coverage": 1,
+        "acoustic": 89.8671138079698,
+        "notes": 159,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Ambient cinematic",
+        "score": 63,
+        "quality": 85.2719189780634,
+        "coverage": 1,
+        "acoustic": 84.38456616473627,
+        "notes": 86,
+        "phrases": 5,
+        "reproduced": true
+      },
+      {
+        "genre": "Hopeful cinematic",
+        "score": 75,
+        "quality": 90.31898948452633,
+        "coverage": 1,
+        "acoustic": 95.32847934239507,
+        "notes": 185,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Minimalist",
+        "score": 65,
+        "quality": 86.91663213121532,
+        "coverage": 1,
+        "acoustic": 90.89125618316129,
+        "notes": 92,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Acoustic folk",
+        "score": 68,
+        "quality": 88.79319888579307,
+        "coverage": 1,
+        "acoustic": 91.9128106474971,
+        "notes": 373,
+        "phrases": 7,
+        "reproduced": true
+      },
+      {
+        "genre": "Indie instrumental",
+        "score": 69,
+        "quality": 85.41809610189085,
+        "coverage": 1,
+        "acoustic": 69.79013854762856,
+        "notes": 352,
+        "phrases": 7,
+        "reproduced": true
+      },
+      {
+        "genre": "Dream pop",
+        "score": 71,
+        "quality": 89.28469342234541,
+        "coverage": 1,
+        "acoustic": 97.82662580850638,
+        "notes": 369,
+        "phrases": 7,
+        "reproduced": true
+      },
+      {
+        "genre": "Warm jazz",
+        "score": 72,
+        "quality": 84.42015157635936,
+        "coverage": 1,
+        "acoustic": 65.35053005273987,
+        "notes": 299,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Bossa nova",
+        "score": 72,
+        "quality": 88.72302730643332,
+        "coverage": 1,
+        "acoustic": 88.57052921090373,
+        "notes": 327,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Neo-soul",
+        "score": 68,
+        "quality": 83.53176950258373,
+        "coverage": 1,
+        "acoustic": 59.20601574620329,
+        "notes": 184,
+        "phrases": 5,
+        "reproduced": true
+      },
+      {
+        "genre": "Lo-fi",
+        "score": 71,
+        "quality": 85.96919702160015,
+        "coverage": 1,
+        "acoustic": 73.62088033106987,
+        "notes": 259,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Downtempo",
+        "score": 68,
+        "quality": 84.20295336744732,
+        "coverage": 1,
+        "acoustic": 61.69478282338783,
+        "notes": 209,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Organic electronic",
+        "score": 68,
+        "quality": 84.28020455080215,
+        "coverage": 1,
+        "acoustic": 65.9946611383179,
+        "notes": 335,
+        "phrases": 7,
+        "reproduced": true
+      },
+      {
+        "genre": "Ambient electronic",
+        "score": 64,
+        "quality": 85.76523606569849,
+        "coverage": 1,
+        "acoustic": 82.18377862155785,
+        "notes": 98,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Uplifting corporate",
+        "score": 69,
+        "quality": 84.77249699886613,
+        "coverage": 1,
+        "acoustic": 70.32391145272034,
+        "notes": 275,
+        "phrases": 6,
+        "reproduced": true
+      },
+      {
+        "genre": "Funk groove",
+        "score": 69,
+        "quality": 84.8912273320667,
+        "coverage": 1,
+        "acoustic": 70.97797397283004,
+        "notes": 408,
+        "phrases": 8,
+        "reproduced": true
+      },
+      {
+        "genre": "Documentary tension",
+        "score": 74,
+        "quality": 88.80115501314737,
+        "coverage": 1,
+        "acoustic": 82.08983685486011,
+        "notes": 168,
+        "phrases": 6,
+        "reproduced": true
+      }
+    ],
+    "passed": 18,
+    "exactScoreReproduction": 18
+  },
+  "longRender": {
+    "genre": "Indie instrumental",
+    "seconds": 30,
+    "frames": 1323000,
+    "peak": 0.8912509083747864,
+    "rms": 0.1566904959715266,
+    "score": 69,
+    "coverage": 1,
+    "bodyChoices": {
+      "pluck": "35",
+      "bass": "15"
+    },
+    "states": 22,
+    "before": 0.525277423838611,
+    "after": 0.05725749903733562,
+    "sourceWaveforms": 0,
+    "seed": "[\"v6-long-Indie instrumental\",\"v6-long-Indie instrumental|candidate|9\"]"
+  },
+  "limitations": [
+    "0.001 full reference reconstruction target not met or demonstrated for original synthesis",
+    "Artistic quality not established; short musicianship proxy 50–67, thirty-second proxy 63–75",
+    "Six Brooklyn bodies are compact mixture-derived response states, not confirmed physical instrument identities",
+    "One six-second render per genre, one thirty-second indie audio render; longer tests otherwise symbolic",
+    "Full live browser execution and deployment not independently verified"
+  ]
 }
