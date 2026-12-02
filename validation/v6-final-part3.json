@@ -1,0 +1,74 @@
+[
+  {
+    "genre": "Downtempo",
+    "score": 57,
+    "acoustic": 61.095124188142755,
+    "before": 0.07642057095470485,
+    "after": 0.017994757069985854,
+    "peak": 0.8912509083747864,
+    "states": 18,
+    "joined": 4,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Organic electronic",
+    "score": 62,
+    "acoustic": 73.47765571525505,
+    "before": 0.3268447832747092,
+    "after": 0.09231046158844211,
+    "peak": 0.8912509083747864,
+    "states": 18,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Ambient electronic",
+    "score": 50,
+    "acoustic": 90.1118147533799,
+    "before": 0.16826739820266448,
+    "after": 0.08645468507012528,
+    "peak": 0.8912509083747864,
+    "states": 18,
+    "joined": 3,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Uplifting corporate",
+    "score": 63,
+    "acoustic": 63.47119471790409,
+    "before": 0.34914305385936345,
+    "after": 0.04588971034561723,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Funk groove",
+    "score": 61,
+    "acoustic": 67.04146612796842,
+    "before": 0.26893802294065805,
+    "after": 0.14193067008628887,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Documentary tension",
+    "score": 61,
+    "acoustic": 91.60456206409356,
+    "before": 0.1877564256755517,
+    "after": 0.07692400007675118,
+    "peak": 0.8912509083747864,
+    "states": 18,
+    "joined": 3,
+    "bodies": {},
+    "modern": 33
+  }
+]
