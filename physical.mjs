@@ -5,9 +5,9 @@ import * as K from './music-knowledge/compact.mjs';
 import * as V9 from './music-knowledge/production-v9.mjs';
 import './studio-calibration.js';
 import './musicianship.js';
-import * as Benchmark from './benchmark.mjs';
+import * as Benchmark from './benchmark.mjs?v=6';
 import * as Native from './music-knowledge/native-arrangement.mjs';
-import * as Coupling from './acoustic-coupling.mjs';
+import * as Coupling from './acoustic-coupling.mjs?v=6';
 const C=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),L=(a,b,t)=>a+(b-a)*t,TAU=2*Math.PI,hz=p=>440*2**((p-69)/12);
 function b64(s){const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',a=[];let acc=0,b=0;for(const c of s){if(c==='=')break;const x=chars.indexOf(c);if(x<0)throw Error('Bad bank encoding');acc=(acc<<6)|x;b+=6;if(b>=8){b-=8;a.push((acc>>>b)&255)}}return Uint8Array.from(a)}
 // Small deterministic zlib decoder: accepts stored, fixed and dynamic DEFLATE,
