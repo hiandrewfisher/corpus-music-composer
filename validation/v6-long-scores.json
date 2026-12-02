@@ -1,0 +1,182 @@
+[
+  {
+    "genre": "Intimate piano",
+    "score": 63,
+    "quality": 86.28565457108101,
+    "coverage": 0.9473684210526315,
+    "acoustic": 86.35491197882254,
+    "notes": 85,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Modern classical",
+    "score": 64,
+    "quality": 86.61461524225827,
+    "coverage": 1,
+    "acoustic": 89.8671138079698,
+    "notes": 159,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Ambient cinematic",
+    "score": 63,
+    "quality": 85.2719189780634,
+    "coverage": 1,
+    "acoustic": 84.38456616473627,
+    "notes": 86,
+    "phrases": 5,
+    "reproduced": true
+  },
+  {
+    "genre": "Hopeful cinematic",
+    "score": 75,
+    "quality": 90.31898948452633,
+    "coverage": 1,
+    "acoustic": 95.32847934239507,
+    "notes": 185,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Minimalist",
+    "score": 65,
+    "quality": 86.91663213121532,
+    "coverage": 1,
+    "acoustic": 90.89125618316129,
+    "notes": 92,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Acoustic folk",
+    "score": 68,
+    "quality": 88.79319888579307,
+    "coverage": 1,
+    "acoustic": 91.9128106474971,
+    "notes": 373,
+    "phrases": 7,
+    "reproduced": true
+  },
+  {
+    "genre": "Indie instrumental",
+    "score": 69,
+    "quality": 85.41809610189085,
+    "coverage": 1,
+    "acoustic": 69.79013854762856,
+    "notes": 352,
+    "phrases": 7,
+    "reproduced": true
+  },
+  {
+    "genre": "Dream pop",
+    "score": 71,
+    "quality": 89.28469342234541,
+    "coverage": 1,
+    "acoustic": 97.82662580850638,
+    "notes": 369,
+    "phrases": 7,
+    "reproduced": true
+  },
+  {
+    "genre": "Warm jazz",
+    "score": 72,
+    "quality": 84.42015157635936,
+    "coverage": 1,
+    "acoustic": 65.35053005273987,
+    "notes": 299,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Bossa nova",
+    "score": 72,
+    "quality": 88.72302730643332,
+    "coverage": 1,
+    "acoustic": 88.57052921090373,
+    "notes": 327,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Neo-soul",
+    "score": 68,
+    "quality": 83.53176950258373,
+    "coverage": 1,
+    "acoustic": 59.20601574620329,
+    "notes": 184,
+    "phrases": 5,
+    "reproduced": true
+  },
+  {
+    "genre": "Lo-fi",
+    "score": 71,
+    "quality": 85.96919702160015,
+    "coverage": 1,
+    "acoustic": 73.62088033106987,
+    "notes": 259,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Downtempo",
+    "score": 68,
+    "quality": 84.20295336744732,
+    "coverage": 1,
+    "acoustic": 61.69478282338783,
+    "notes": 209,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Organic electronic",
+    "score": 68,
+    "quality": 84.28020455080215,
+    "coverage": 1,
+    "acoustic": 65.9946611383179,
+    "notes": 335,
+    "phrases": 7,
+    "reproduced": true
+  },
+  {
+    "genre": "Ambient electronic",
+    "score": 64,
+    "quality": 85.76523606569849,
+    "coverage": 1,
+    "acoustic": 82.18377862155785,
+    "notes": 98,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Uplifting corporate",
+    "score": 69,
+    "quality": 84.77249699886613,
+    "coverage": 1,
+    "acoustic": 70.32391145272034,
+    "notes": 275,
+    "phrases": 6,
+    "reproduced": true
+  },
+  {
+    "genre": "Funk groove",
+    "score": 69,
+    "quality": 84.8912273320667,
+    "coverage": 1,
+    "acoustic": 70.97797397283004,
+    "notes": 408,
+    "phrases": 8,
+    "reproduced": true
+  },
+  {
+    "genre": "Documentary tension",
+    "score": 74,
+    "quality": 88.80115501314737,
+    "coverage": 1,
+    "acoustic": 82.08983685486011,
+    "notes": 168,
+    "phrases": 6,
+    "reproduced": true
+  }
+]
