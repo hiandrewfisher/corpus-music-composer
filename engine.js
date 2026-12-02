@@ -1,7 +1,7 @@
 /* Corpus Composer v1 */
 const CorpusComposer=(function createEngine(){
 const C=(x,a,b)=>Math.max(a,Math.min(b,x)),M=(x,n)=>((x%n)+n)%n,L=(a,b,t)=>a+(b-a)*t,H=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-function rng(s){let h=H(s);return()=>{h=(h+0x6d2b79f5)|0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function rng(s){let a=H("a|"+s),b=H("b|"+s),c=H("c|"+s),d=H("d|"+s);const next=()=>{a|=0;b|=0;c|=0;d|=0;let t=(a+b|0)+d|0;d=d+1|0;a=b^b>>>9;b=c+(c<<3)|0;c=c<<21|c>>>11;c=c+t|0;return(t>>>0)/4294967296};for(let i=0;i<16;i++)next();return next}
 const pick=(r,a)=>a[Math.floor(r()*a.length)],uniform=(r,a,b)=>L(a,b,r()),weighted=(r,a,w)=>{let x=r()*w.reduce((s,v)=>s+v,0);for(let i=0;i<a.length;i++){x-=w[i];if(x<=0)return a[i]}return a.at(-1)},hz=p=>440*2**((p-69)/12);
 // tempo range, minor probability, density, room send, decay, lead, support, groove
 const styles={
@@ -42,7 +42,7 @@ function compose(G,opt={}){
  if(!G?.byMode||!G.scores)throw Error("Missing historical grammar");
  const genre=opt.genre||"Intimate piano",s=styles[genre];if(!s)throw Error("Unknown genre");
  const [lo,hi,minorChance,density,wet,decay,lead,support,groove]=s;
- const seed=String(opt.seed??"1"),r=rng(seed+"|"+genre),seconds=C(Number(opt.seconds)||30,6,180),intensity=C(Number(opt.intensity??.65),.1,1),minor=r()<minorChance,mode=minor?"min":"maj",g=G.byMode[mode],scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=pick(r,[0,2,3,4,5,7,9,10,11]),bpm=Math.round(uniform(r,lo,hi)),beat=60/bpm,bar=4*beat,bars=Math.max(2,Math.ceil((seconds-.6)/bar)),notes=[],chords=[],motifs=[];
+ const seed=String(opt.seed??"1"),r=rng(seed+"|"+genre),seconds=C(Number(opt.seconds)||30,6,180),intensity=C(Number(opt.intensity??.65),.1,1),minor=r()<minorChance,mode=minor?"min":"maj",g=G.byMode[mode],scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11],root=pick(r,[0,2,3,4,5,7,9,10,11]),targetBpm=uniform(r,lo,hi),bars=Math.max(2,Math.round((seconds-.35)*targetBpm/240)),beat=(seconds-.35)/(bars*4),bar=4*beat,bpm=Math.round(600/beat)/10,notes=[],chords=[],motifs=[];
  const degree=d=>scale[M(d,7)]+12*Math.floor(d/7),pc=d=>M(degree(d),12),isJazz=/jazz|soul|Bossa|Lo-fi/.test(genre);
  const add=(role,t,d,p,v,art="normal")=>{t=Math.max(0,t);if(t>=seconds-.03||d<=.025)return;notes.push({role,t:+t.toFixed(5),d:+Math.min(d,seconds-t).toFixed(5),p,v:+C(v,.03,1).toFixed(4),art})};
  let bp=null;
@@ -57,13 +57,13 @@ function compose(G,opt={}){
   for(let inv=0;inv<4;inv++)for(let low=45;low<=59;low++){let p=low+M(classes[inv]-low,12);if(p>60)continue;let v=[p];for(let j=1;j<4;j++){let z=v.at(-1)+1;v.push(z+M(classes[(inv+j)%4]-z,12))}if(v[3]>75)continue;let cost=v.reduce((a,x,j)=>a+Math.abs(x-prev[j]),0)+Math.abs(v[0]-53)*.3;for(let j=1;j<4;j++){let diff=v[j]-v[j-1];if(diff<2&&v[j]<59)cost+=8;if(diff>9)cost+=2}if(!best||cost<best.cost)best={v,cost}}
   prev=best?.v||prev;chords.push({bar:b,degree:d,tones:prev,bass:36+M(root+degree(d)-36,12),classes});
  }
- const pool=density<.29?patterns.slice(7):patterns.slice(0,8),rhA=pick(r,pool),rhB=pick(r,pool);
- function search(start,reference,variant){
+ const pool=density<.29?patterns.slice(7):patterns.slice(0,8),rhA=pick(r,pool),rhB=pick(r,pool),rhC=pick(r,pool),rhD=pick(r,pool);
+ function search(start,reference,variant,preceding){
   let best=null,end=Math.min(bars,start+2);
   for(let trial=0;trial<48;trial++){
-   let seq=[],last=reference?.[0]?.p??(65+root%5),delta=0,score=0;
+   let seq=[],last=preceding??reference?.[0]?.p??(65+root%5),delta=0,score=0;
    for(let b=start;b<end;b++){
-    let times=b===bars-1?[0,2]:b%2?rhB:rhA;
+    let times=b===bars-1?[0,2]:variant===2?(b%2?rhD:rhC):(b%2?rhB:rhA);
     for(let j=0;j<times.length;j++){
      let q=times[j],ch=chords[b],strong=j===0||Number.isInteger(q),ending=j===times.length-1&&b===end-1,a=[];
      for(let p=60;p<=79;p++)if(scale.includes(M(p-root,12))&&(ch.classes.includes(M(p,12))||(!strong&&!ending)))a.push(p);
@@ -79,7 +79,7 @@ function compose(G,opt={}){
   }
   return best.seq;
  }
- let theme=null;for(let b=0;b<bars;b+=2){let k=Math.floor(b/2)%4,seq=search(b,k===2?null:theme,k===1);if(!theme)theme=seq;motifs.push({bar:b,type:["statement","answer","contrast","return"][k],notes:seq})}
+ let theme=null,preceding=null;for(let b=0;b<bars;b+=2){let k=Math.floor(b/2)%4,seq=search(b,k===2?null:theme,k===2?2:k===1?1:0,preceding);if(!theme)theme=seq;preceding=seq.at(-1).p;motifs.push({bar:b,type:["statement","answer","contrast","return"][k],notes:seq})}
  const time=(q,role)=>q*beat+(q%1===.5&&isJazz?.035*beat:0)+uniform(r,-.009,.009)+(role==="snare"?.011:0);
  for(let b=0;b<bars;b++){
   let t=b*bar,ch=chords[b],last=b===bars-1,v=(.78+.16*Math.sin(Math.PI*(b+.5)/bars))*(.65+.35*intensity);
@@ -118,7 +118,7 @@ function render(score,sr=44100){
   const pianoAttack=e.role==="piano"?measured(pianoBank,21,88,e.p,24,0,12):null,pianoSustain=e.role==="piano"?measured(pianoBank,21,88,e.p,24,12,12):null;let a=e.role==="piano"?pianoAttack:e.role==="bow"?measured(razBank,28,61,e.p,12,0,12):e.role==="air"?deep[2]:e.role==="pluck"?deep[0].map((x,i)=>.68*x+.32*profiles[4][i]):profiles[4];
   if(per)a=e.role==="kick"?[1,.23,.06]:[1,.5,.13];
   a=a.map((x,i)=>x*Math.exp(-i*(1-force)*.12));let norm=Math.sqrt(a.reduce((s,x)=>s+x*x,0))||1;
-  let modes=a.map((x,i)=>({a:x/norm,s:pianoSustain?pianoSustain[i]/norm:0,p:r()*T,step:(i+1)*Math.sqrt((1+stiff*(i+1)**2)/(1+stiff))*f*T/sr,k:Math.exp(-decay*(.48+i*.17)/sr)})).filter(m=>m.step<T*.45&&m.a>.001);
+  let modes=a.map((x,i)=>({a:x/norm,s:pianoSustain?pianoSustain[i]/norm:0,p:r()*T,step:(i+1)*Math.sqrt((1+stiff*(i+1)**2)/(1+stiff))*f*T/sr,k:Math.exp(-decay*(.48+i*.17)/sr)})).filter(m=>m.step<T*.45&&(m.a>.001||m.s>.001));
   const start=Math.round(e.t*sr),attack=C(attack0*(1.15-.35*force)+(!per&&e.role!=="piano"?g[2]*.09:0),.001,.25),release=release0*(.8+force*.3),len=Math.min(N-start,Math.ceil((e.d+release)*sr)),pan=C(pan0+uniform(r,-.05,.05),-.65,.65),lg=Math.sqrt((1-pan)*.5),rg=Math.sqrt((1+pan)*.5),gain=level*force*(e.art==="accent"?1.07:1),vib=e.role==="bow"?.0032:e.role==="air"?.0019:0,shape=e.role==="bow"?measured(razEnvelope,28,61,e.p,8,0,8):null,decays=e.role==="piano"||e.role==="pluck"||per,fadeK=Math.exp(-decay/sr),bendK=Math.exp(-37/sr),delay=Math.round((.004+st*.013)*sr);
   let n=0,low=0,envD=1,attackBlend=1,attackK=Math.exp(-1/(.075*sr)),vphase=r()*T,bend=e.role==="kick"?1.4:0;
   for(let i=0;i<len;i++){
