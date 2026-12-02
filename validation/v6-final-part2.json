@@ -1,0 +1,80 @@
+[
+  {
+    "genre": "Indie instrumental",
+    "score": 61,
+    "acoustic": 69.55788033918907,
+    "before": 0.38101245021693764,
+    "after": 0.06177323220367568,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {
+      "pluck": "35",
+      "bass": "39"
+    },
+    "modern": 33
+  },
+  {
+    "genre": "Dream pop",
+    "score": 60,
+    "acoustic": 93.09414118932912,
+    "before": 0.275999599556721,
+    "after": 0.04162559813876762,
+    "peak": 0.8770493865013123,
+    "states": 18,
+    "joined": 0,
+    "bodies": {
+      "pluck": "35",
+      "bass": "39"
+    },
+    "modern": 33
+  },
+  {
+    "genre": "Warm jazz",
+    "score": 66,
+    "acoustic": 83.59561327532919,
+    "before": 0.24278396876413774,
+    "after": 0.12305959996833515,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Bossa nova",
+    "score": 65,
+    "acoustic": 82.919051367936,
+    "before": 0.30495639768099614,
+    "after": 0.1489240918813357,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Neo-soul",
+    "score": 56,
+    "acoustic": 59.09703716763137,
+    "before": 0.20501866601986773,
+    "after": 0.03965258281868623,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  },
+  {
+    "genre": "Lo-fi",
+    "score": 67,
+    "acoustic": 77.37916791112308,
+    "before": 0.16735033374302036,
+    "after": 0.11150455051140108,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0,
+    "bodies": {},
+    "modern": 33
+  }
+]
