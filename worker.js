@@ -1,11 +1,7 @@
-importScripts('engine.js?v=2','recorded.js?v=2');
-let grammar,bank,bankKey;
-onmessage=async({data})=>{try{
- if(!grammar){const r=await fetch('grammar.json');if(!r.ok)throw Error('Grammar HTTP '+r.status);grammar=await r.json()}
- if(!data.bankFile)throw Error('Load your private recorded corpus bank before composing. There is no default instrument.');
- const key=data.bankFile.name+'|'+data.bankFile.size+'|'+data.bankFile.lastModified;
- if(!bank||key!==bankKey){postMessage({type:'loading'});const isGzip=data.bankFile.name.endsWith('.gz');if(isGzip&&typeof DecompressionStream==='undefined')throw Error('This browser cannot decompress .gz. Extract the JSON locally and select it instead.');const raw=isGzip?await new Response(data.bankFile.stream().pipeThrough(new DecompressionStream('gzip'))).text():await data.bankFile.text();bank=RecordedCorpus.prepare(JSON.parse(raw));bankKey=key;}
- postMessage({type:'bank',samples:bank.families.reduce((z,f)=>z+f.samples.length,0),families:bank.families.length,profiles:bank.production.profiles.length});
- const score=CorpusComposer.compose(grammar,{...data.options,modernGrammar:bank.production.modernGrammar});postMessage({type:'score',score});if(data.reject?.includes(score.fingerprint)){postMessage({type:'duplicate'});return}
- const a=RecordedCorpus.render(score,bank,44100),wav=CorpusComposer.wav(a.left,a.right,a.sampleRate);postMessage({type:'audio',wav,peak:a.peak,rms:a.rms,provenance:a.provenance,sideGains:a.sideGains},[wav]);
-}catch(e){postMessage({type:'error',message:String(e.stack||e)})}};
+import './engine.js';
+import * as K from './music-knowledge/compact.mjs';
+import * as V9 from './music-knowledge/production-v9.mjs';
+import * as P from './physical.mjs';
+let assets;
+async function load(){if(!assets)assets=Promise.all(['grammar.json','music-knowledge/model.json','modal-bank.json','acoustic-bank.json'].map(async path=>{const r=await fetch(path);if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()})).then(([grammar,model,modal,detail])=>({grammar,model,bank:P.prepare(modal,detail)})).catch(e=>{assets=null;throw e});return assets}
+onmessage=async({data})=>{try{postMessage({type:'loading'});const {grammar,model,bank}=await load(),options=data.options;postMessage({type:'bank',profiles:model.count,observations:Object.values(bank.meta.counts).reduce((a,b)=>a+b,0),mechanisms:Object.keys(bank.models).length});const k=P.knowledge(model,options);const score=self.CorpusComposer.compose(grammar,{...options,knowledge:k,knowledgeOps:{pitchCost:K.pitchCost,chordWeight:V9.chordWeight,phraseCells:K.phraseCells}});postMessage({type:'score',score});if(data.reject?.includes(score.fingerprint)){postMessage({type:'duplicate'});return}const a=P.render(score,k,bank,44100),wav=self.CorpusComposer.wav(a.left,a.right,a.sampleRate);postMessage({type:'audio',wav,peak:a.peak,rms:a.rms,provenance:a.provenance},[wav]);}catch(e){postMessage({type:'error',message:String(e.stack||e)})}};
