@@ -1,0 +1,62 @@
+[
+  {
+    "genre": "Intimate piano",
+    "score": 50,
+    "acoustic": 83.92191099083972,
+    "before": 0.3930593984423073,
+    "after": 0.11585844028811483,
+    "peak": 0.8912509083747864,
+    "states": 10,
+    "joined": 0
+  },
+  {
+    "genre": "Modern classical",
+    "score": 53,
+    "acoustic": 77.81340337900639,
+    "before": 0.3542139860055471,
+    "after": 0.20665888382518624,
+    "peak": 0.8395468592643738,
+    "states": 16,
+    "joined": 0
+  },
+  {
+    "genre": "Ambient cinematic",
+    "score": 47,
+    "acoustic": 82.29564052829532,
+    "before": 0.29880464979810295,
+    "after": 0.08343766323019082,
+    "peak": 0.8845610618591309,
+    "states": 18,
+    "joined": 4
+  },
+  {
+    "genre": "Hopeful cinematic",
+    "score": 67,
+    "acoustic": 93.02226973125232,
+    "before": 0.32027677001241206,
+    "after": 0.053549688008071986,
+    "peak": 0.8912509083747864,
+    "states": 22,
+    "joined": 0
+  },
+  {
+    "genre": "Minimalist",
+    "score": 49,
+    "acoustic": 75.25614705075014,
+    "before": 0.3791505539680802,
+    "after": 0.20214998270685464,
+    "peak": 0.8912509083747864,
+    "states": 16,
+    "joined": 0
+  },
+  {
+    "genre": "Acoustic folk",
+    "score": 65,
+    "acoustic": 78.8462072778757,
+    "before": 0.4867978105214097,
+    "after": 0.1536943426176864,
+    "peak": 0.8210845589637756,
+    "states": 18,
+    "joined": 0
+  }
+]
