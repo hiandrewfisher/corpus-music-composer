@@ -1,26 +1,16 @@
-# Corpus Music Composer
-A standalone browser application for original instrumental music beds. [Open the application](https://hiandrewfisher.github.io/corpus-music-composer/).
+# Corpus Music Composer — recorded corpus v2
+
+[Open the composer](https://hiandrewfisher.github.io/corpus-music-composer/).
 
 ## Run
-Serve this directory with any static HTTP server (for example `python3 -m http.server 8765`), then open `http://localhost:8765/`. No API key, build step, third-party runtime, or Promo Bed Composer dependency. GitHub Pages is configured to serve main / root. Generation and stereo rendering execute in a dedicated worker.
+Import the private `private-corpus-bank-v2.json.gz` supplied separately. The file is decoded locally in the worker; the source-derived recordings are not hosted in this public repository. No remote sample fetches, default tones, GM patches, oscillators, or fallback synthesis. Missing or insufficient samples cause an explicit error. Serve the repository through a static HTTP server, or use GitHub Pages.
 
-Choose one of 18 styles, 6–180 seconds, and intensity. Generate uses cryptographically generated seeds and rejects locally recorded fingerprints. Reproduce deliberately regenerates a selected seed. Determinism is version-specific; there is no mathematical guarantee of global uniqueness or artistic quality. Download a 44.1 kHz 16-bit stereo WAV, event JSON, or local listening ratings.
+## Corpus
+The private bank contains 1,190 extracted audio events from 33 accessible reference titles, in 83 provisional acoustic clusters (not physical-instrument identifications). It also contains 64 production-profile records for 63 distinct titles, including earlier archived analyses. The 33 raw sources provide 13,385 candidate note events and 519 estimated chord changes. These estimates are not ground-truth transcriptions. The remaining audio was unavailable to this run; complete 67-title raw coverage is not claimed.
 
-## What is learned
-`grammar.json` contains counts derived from 4,418 historical score reductions, including 410 Bach pieces, 431,753 note observations and 68,394 chord changes. The sources are the existing archived historical score data (Ryan 1883, Aird 1782, O'Neill 1903, Bach and a small number of other historical composers); these are not modern recording transcripts. The archive was previously stored in the old project's lib/c00–c20.json. No score library or old engine is required at runtime. Counts rather than source note sequences are distributed here. See composer metadata in grammar.json. Source reductions may include algorithmic harmony. Popularity and genre weights are not learned from this material; the collection is heavily weighted toward traditional music.
+The composition engine combines contextual modern observations with the existing 4,418 historical scores (431,753 notes and 68,394 chord changes). It generates original phrases, voice-leading and arrangements. Every musical role is rendered from recorded corpus events, with pitch-range checks, sample selection, overlap-add extension, release shaping and measured six-band stereo balance. Source IDs and actual pitch shifts are reported in exported provenance. Existing recorded ambience is retained rather than claimed as a separately recovered room model.
 
-The composer evaluates competing chord paths, note-to-note and contextual interval probabilities, phrase statements/answers/contrasts/returns, common-tone voice leading, lower supporting harmonies, dynamic arrangement, and deterministic performance variation. Genre tempo, groove, instrument-role, reverb and articulation mappings are authored heuristics, not learned genre classifiers. The seed is used to select possibilities, not to replay whole source tunes.
+## Tests
+`node test.cjs` verifies deterministic historical composition. `node test.cjs /path/to/private-corpus-bank-v2.json.gz` additionally exercises the full combined grammar and recorded renderer across all 18 genres. The checked-in report describes tests actually completed, not aesthetic certification.
 
-## Acoustic bank
-`acoustic-bank.json` documents compact quantized per-key piano attack/sustain partial magnitudes derived from Better Now (piano-only) and key-specific weighted modal magnitudes and envelopes derived jointly from Ganymede and Morning Sunbeams. 88 piano key positions (78 with observed events), 61 Raz key positions. These are normalized 12-partial summaries, not the original full-resolution dictionaries. Other effective profiles in engine.js are compact priors from recent corpus analyses, with handcrafted percussion excitation, envelopes and room processing. Role names (bow, air, pluck) are functional synthesis descriptions, not verified physical instrument identities. No reference waveforms, exact spectral correction controls, original audio, MIDI patches, or prerecorded samples are published here. The library is incomplete relative to all 67 references. The previous reference reconstruction threshold of 0.001 was reached with reference-specific controls, not this renderer. No original-track spectral accuracy or professional-quality claim is made.
-
-## Validation
-Run `node test.cjs`. The checked-in test-report.json records 216 deterministic/distinct composition tests across all 18 genres, 18 full-rate six-second renders and a full-rate 60-second render. Checks cover finite output, note bounds, final harmonic resolution, repeated-seed equality, and fingerprint diversity, not aesthetic quality. Listening validation remains necessary. The quality-rating export is for future offline calibration; ratings do not automatically train the application.
-
-## Files
-- index.html: user interface, player, history, ratings and export
-- engine.js: full composition and synthesis implementation
-- worker.js: off-main-thread generation
-- grammar.json: historical relationship counts
-- acoustic-bank.json: compact measured acoustic data and provenance
-- test.cjs and test-report.json: runnable validation and recorded results
+The private bank may contain source-separation bleed. Playback is not proof of exact physical instrument recovery or professional musical quality. Confirm rights before distributing music containing source-derived samples. No claim of 0.001 spectral reconstruction error is made for this version.
