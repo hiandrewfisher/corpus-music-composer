@@ -1,74 +1,82 @@
 {
-  "version": "2-recorded",
-  "historicalComposition": {
-    "count": 216,
-    "unique": 216,
-    "scope": "Determinism, note bounds, tonal ending, distinct composition fingerprints"
+  "version": "3.1-physical",
+  "priorEvidence": {
+    "originalProfiles": 67,
+    "detailedRecordings": 56,
+    "harmonic": 40164,
+    "broadband": 17225,
+    "resonances": 143417,
+    "harmonicRelationships": 156068,
+    "spatialWindows": 24482
   },
-  "privateBank": {
-    "recordedEvents": 1190,
-    "accessibleAudioTitles": 33,
-    "profileRecords": 64,
-    "distinctProfileTitles": 63,
-    "provisionalClusters": 83,
-    "estimatedNoteEvents": 13385,
-    "estimatedChordChanges": 519
+  "modalBank": {
+    "observations": 1190,
+    "sourceTitles": 33,
+    "mechanisms": 7,
+    "states": 34,
+    "storedWaveformSamples": 0,
+    "checksum": "Adler32 passed"
   },
-  "localRecordedValidation": {
-    "sampleRate": 44100,
-    "demo": {
+  "symbolic": {
+    "genres": 18,
+    "passed": 18,
+    "twoLowerPitchClassCoverage": 1,
+    "seconds": 6,
+    "scope": "inherited symbolic proxies"
+  },
+  "finalAudio": [
+    {
       "genre": "Intimate piano",
-      "seconds": 12,
-      "composition": "historical-only score from current composer",
-      "recordedTakes": 14,
-      "peak": 0.92,
-      "rms": 0.11399577092560298,
-      "maximumPitchShift": 0.9803,
-      "deterministic": true,
-      "sha256": "31406aa5233e9947a9eed706ec2e2683caa2901f8fa5f3a4980ae0f8c52b90c7"
+      "frames": 264600,
+      "peak": 0.8912509083747864,
+      "rms": 0.14004346255596545,
+      "roles": [
+        "piano"
+      ],
+      "spectralProxy": 65.55632509087562,
+      "loudness": -14.009321840576927,
+      "fingerprint": "80228fa5c65a1421",
+      "deterministicScore": true
     },
-    "roleCoverageFixtures": [
-      {
-        "roles": [
-          "piano"
-        ],
-        "events": 8,
-        "peak": 0.4456400695024126,
-        "rms": 0.115
-      },
-      {
-        "roles": [
-          "bass",
-          "bow",
-          "pluck",
-          "kick",
-          "snare",
-          "hat"
-        ],
-        "events": 48,
-        "peak": 0.8349913024603837,
-        "rms": 0.115
-      },
-      {
-        "roles": [
-          "piano",
-          "air",
-          "bass",
-          "kick",
-          "snare",
-          "hat"
-        ],
-        "events": 48,
-        "peak": 0.8720606718106401,
-        "rms": 0.115
-      }
-    ],
-    "missingBankRejected": true
-  },
+    {
+      "genre": "Ambient cinematic",
+      "frames": 264600,
+      "peak": 0.8912509083747864,
+      "rms": 0.18185498876267855,
+      "roles": [
+        "bass",
+        "air",
+        "bow"
+      ],
+      "spectralProxy": 76.93134810619834,
+      "loudness": -12.41964436463288,
+      "fingerprint": "b93e105d516b53e9",
+      "deterministicScore": true
+    },
+    {
+      "genre": "Warm jazz",
+      "frames": 264600,
+      "peak": 0.8912509083747864,
+      "rms": 0.15276105823661446,
+      "roles": [
+        "kick",
+        "bass",
+        "pluck",
+        "piano",
+        "hat",
+        "snare"
+      ],
+      "spectralProxy": 66.33319775467334,
+      "loudness": -13.97167881836712,
+      "fingerprint": "e847b6cec108f23a",
+      "deterministicScore": true
+    }
+  ],
   "limitations": [
-    "Full 18-genre integration test with private bank not yet executed",
-    "Live page not independently verified",
+    "Full 18-genre final audio sweep not completed; first single run timed out",
+    "No full reference reconstruction verification",
     "No independent listening certification",
-    "No spectral reconstruction certification"
+    "Live Pages not independently verified",
+    "Provisional acoustic mechanisms, not physical instrument identification"
   ]
 }
