@@ -1,4 +1,4 @@
-# Corpus Music Composer — physical corpus v3.1
+# Corpus Music Composer — physical corpus v4
 
 [Open the standalone composer](https://hiandrewfisher.github.io/corpus-music-composer/).
 
@@ -18,5 +18,10 @@ The independent composer now directly executes the original recordingDirection, 
 ## Production
 Recovered corpus-dependent channel strips, compression, foreground protection, complementary EQ, original studio calibration for analogous roles, stereo microphone bleed and reflections, seeded damped eight-line room network and room modes, filtered reverb sends, bass mono control, saturation, master glue, and gated K-weighted loudness estimate with a -1 dB sample-peak ceiling. Reverb and production are independent of the physical instrument definitions. These are functional adaptations, not a claim of identical original room/plugin reconstruction.
 
+## Recovered instrument archives (v4)
+The supplied consolidated-instruments, a-sophisticated-place-modal-vocabulary, and instrument-study archives provide overlapping measurements: 1,234 pitched candidates, 548 inharmonic candidates, 617 broadband candidates, 35,719 modal trajectories, 252,251 modal observations, and 197,662 component observations. Archive-acoustic-rules.json contains register/duration-conditioned partial statistics and six-band relative phase observations. Two of eight time-frequency energy maps improved on pooled maps in both alternating temporal holdouts; only these two are active. Phase and transient-spectrum corrections are bounded, unvalidated priors, not isolated room measurements.
+
+The engine separates lead and harmony tracks even when they use the same mechanism. It preserves foreground attacks when pitches overlap, applies musician-specific expression and timing, and uses original musicianship.js to rank actual scheduled notes. Exact candidate seeds are retained. The instrument bank is internal and no instrument audition controls are shown. Existing older history is preserved for novelty comparison, but previous versions cannot be reproduced exactly by v4.
+
 ## Validation
-`node test.cjs` tests the complete bundled pipeline. Optional `node test.cjs --all` runs full six-second stereo renders across all genres. `test-report.json` records the completed current tests. All 18 six-second symbolic candidate tests passed the inherited melody, harmony and novelty gates with two lower supporting pitch classes. Three final-build 44.1 kHz renders (piano, ambient cinematic, warm jazz) passed technical checks, collectively exercising all seven mechanisms. Score determinism was checked on those three. Spectral similarity proxies are not full reference reconstruction or perceptual scores. No claim of professional-quality listening verification or complete physical modeling of all 67 audio files is made.
+Run node test.cjs (or node test.cjs --all for full renders). The current report records 18 short symbolic tests and three 44.1 kHz stereo renders. The original musicianship score ranged from 44 to 65 in these short tests. This is not evidence of artistic excellence. Full 0.001 reconstruction, independent acoustic realism, complete prior physical model integration, and complete original arrangement/performance/production parity are not achieved.
